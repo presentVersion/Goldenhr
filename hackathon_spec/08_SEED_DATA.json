@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "simulatedData": true,
+    "aadhaarPolicy": "ZERO_AADHAAR_STORED"
+  },
+  "hospitals": [
+    {
+      "id": "HOSP-01",
+      "name": "Apollo Jubilee Hills Trauma Centre",
+      "city": "Hyderabad",
+      "pmjayEmpaneled": true,
+      "departments": ["Emergency Medicine", "Cardiology", "Neurosurgery", "Orthopedics"]
+    }
+  ],
+  "bays": [
+    { "id": "BAY-01", "name": "Resuscitation Bay 1", "status": "READY", "oxygen": true, "defibrillator": true },
+    { "id": "BAY-02", "name": "Cardiac Cath Bay 2", "status": "HOLD_90S", "oxygen": true, "defibrillator": true },
+    { "id": "BAY-03", "name": "Trauma Bay 3", "status": "OCCUPIED", "oxygen": true, "defibrillator": true }
+  ],
+  "ambulances": [
+    { "id": "AMB-04", "unit": "Cardiohelp Ground ICU", "crewLead": "Emily Dayton", "etaMin": 5, "speedKmh": 68 },
+    { "id": "HELI-01", "unit": "Cardiohelp Heli Air Evac", "crewLead": "Capt. Rao", "etaMin": 3, "speedKmh": 185 }
+  ],
+  "patients": [
+    {
+      "id": "PAT-01",
+      "alias": "Matthew Johnson",
+      "age": 26,
+      "bloodGroup": "O-Negative",
+      "allergies": ["Penicillin"],
+      "vitals": { "bp": "135/88", "hr": 118, "spo2": 91, "gcs": 13 }
+    }
+  ],
+  "cases": [
+    {
+      "id": "GH-2026-8812",
+      "patientId": "PAT-01",
+      "locationName": "Durgam Cheruvu Flyover Junction (±12 m)",
+      "lat": 17.4399,
+      "lng": 78.3982,
+      "esi": 1,
+      "severity": 9,
+      "category": "cardiac",
+      "state": "EN_ROUTE",
+      "assignedAmbulance": "AMB-04",
+      "assignedHospital": "HOSP-01"
+    }
+  ]
+}

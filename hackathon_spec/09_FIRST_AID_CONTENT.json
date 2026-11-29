@@ -1,0 +1,46 @@
+{
+  "clinical_review_status": "pending clinical review",
+  "disclaimer": "Decision support, not a medical record. Clinician confirmation required.",
+  "protocols": [
+    {
+      "id": "cpr",
+      "title": "CPR — Adult Cardiac Arrest",
+      "steps": [
+        { "step": 1, "title": "Assess & Alert", "body": "Check responsiveness and breathing. Call 108 immediately and open airway.", "donts": "Don't leave the person alone or delay calling emergency services.", "image": "cpr-step-01-assess-alert.jpg" },
+        { "step": 2, "title": "Hand Position", "body": "Place heel of one hand on center of chest, interlock fingers, lock elbows at 90 degrees.", "donts": "Don't press on the ribs or stomach.", "image": "cpr-step-02-hand-placement.jpg" },
+        { "step": 3, "title": "Compress & Recoil", "body": "Push hard and fast 5–6 cm deep at 100–120 BPM. Allow full chest recoil.", "donts": "Don't lean on the chest between compressions.", "image": "cpr-step-03-chest-compressions.jpg", "hasMetronome": true },
+        { "step": 4, "title": "AED Defibrillation", "body": "Apply pads to upper right chest and lower left ribcage. Follow voice prompts.", "donts": "Don't touch the patient while AED is analyzing or shocking.", "image": "cpr-step-04-aed-defibrillation.jpg" }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Unconscious but Breathing",
+      "body": "Place in the recovery position: on their side, head tilted back, top leg bent to stop rolling. Watch breathing until help arrives.",
+      "donts": "Don't give food or drink.",
+      "image": "emergency-rescue-recovery-position.jpg"
+    },
+    {
+      "id": "choking",
+      "title": "Choking Relief (Heimlich)",
+      "body": "Stand behind, place fist above navel, deliver quick inward and upward J-thrusts until airway clears.",
+      "donts": "Don't perform blind finger sweeps in the mouth.",
+      "image": "emergency-rescue-heimlich-choking.jpg"
+    },
+    {
+      "id": "bleeding",
+      "title": "Severe Bleeding (Tourniquet)",
+      "body": "Apply firm direct pressure. If life-threatening limb bleed, apply windlass tourniquet 2–3 inches above wound and note time.",
+      "donts": "Don't loosen a locked tourniquet in transit.",
+      "image": "emergency-rescue-tourniquet-bleeding.jpg"
+    },
+    { "id": "burn", "title": "Burn", "body": "Cool with cool running water for at least 20 minutes. Remove jewellery before swelling starts. Cover loosely with clean cling film or cloth.", "donts": "Don't apply ice, butter, toothpaste, or oil. Don't burst blisters." },
+    { "id": "seizure", "title": "Seizure", "body": "Time the seizure. Move hard objects away and cushion the head. Once it stops, place in recovery position.", "donts": "Don't hold them down or restrain. Don't put anything in their mouth." },
+    { "id": "stroke", "title": "Suspected Stroke (FAST)", "body": "Use FAST: Face drooping, Arm weakness, Speech difficulty, Time to call. Note symptom onset time.", "donts": "Don't give food, drink, or medicine." },
+    { "id": "chest_pain", "title": "Chest Pain", "body": "Keep person sitting and calm, loosen tight clothing, call emergency services. Start CPR if unresponsive.", "donts": "Don't give aspirin or medicine unless dispatcher or doctor advises." },
+    { "id": "fracture", "title": "Fracture or Spine Injury", "body": "Support injured part where it lies. Keep person still. Apply splint only if safe.", "donts": "Don't straighten a limb or move neck/back unless scene is dangerous." },
+    { "id": "snakebite", "title": "Snakebite", "body": "Keep person calm and still. Keep bitten limb at or slightly below heart level. Remove tight items. Get to hospital quickly.", "donts": "Don't cut wound, suck venom, apply tourniquet, or use ice." },
+    { "id": "heatstroke", "title": "Heatstroke", "body": "Move person into shade. Cool with water and fanning. Call emergency services if confused or unresponsive.", "donts": "Don't give iced drinks or alcohol." },
+    { "id": "drowning", "title": "Drowning", "body": "Get person out safely. Check breathing. If not breathing, start CPR with rescue breaths.", "donts": "Don't do abdominal thrusts or try to drain water from lungs." },
+    { "id": "poisoning", "title": "Poisoning", "body": "Call national poison helpline or emergency services. Keep container or sample to show them.", "donts": "Don't make person vomit unless poison helpline advises it." }
+  ]
+}

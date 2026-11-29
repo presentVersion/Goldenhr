@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "source": "pixel_analysis_37.json",
+    "baseUnitPx": 4
+  },
+  "colors": {
+    "canvas": { "light": "#FAFAFA", "altLight": "#F8FAFC", "dark": "#070B12" },
+    "card": { "light": "#FFFFFF", "dark": "#27272A" },
+    "obsidian": { "primary": "#27272A", "deep": "#0B0F17", "warm": "#141014" },
+    "text": {
+      "primary": { "light": "#0F172A", "dark": "#F8FAFC" },
+      "secondary": { "light": "#475569", "dark": "#94A3B8" }
+    },
+    "roseMesh": {
+      "coral": "#F67868",
+      "vivid": "#F86967",
+      "crimson": "#FD3C72",
+      "pinkMist": "#FBC6CA",
+      "blush": "#F8DAD6",
+      "peach": "#FDE6DA",
+      "porcelainRose": "#FBE8E1",
+      "lavender": "#D5B8EA",
+      "orchid": "#EBD5D8",
+      "ethereal": "#FBE3FC"
+    },
+    "border": {
+      "subtle": "rgba(15, 23, 42, 0.08)",
+      "specular": "rgba(255, 255, 255, 0.75)",
+      "darkSubtle": "rgba(255, 255, 255, 0.14)"
+    },
+    "accent": {
+      "lime": "#D4F933",
+      "cta": "#0B0F17"
+    },
+    "status": {
+      "danger": "#F43F5E",
+      "warning": "#F59E0B",
+      "success": "#10B981",
+      "info": "#3B82F6",
+      "ai": "#06B6D4"
+    }
+  },
+  "glass": {
+    "blurPx": 24,
+    "lightOpacity": 0.82,
+    "darkOpacity": 0.88,
+    "borderWidthPx": 1,
+    "innerHighlight": "inset 0 1px 1px 0 rgba(255, 255, 255, 0.75)"
+  },
+  "fontFamily": {
+    "display": ["Plus Jakarta Sans", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", "sans-serif"],
+    "body": ["Inter", "Noto Sans Telugu", "Noto Sans Devanagari", "sans-serif"],
+    "mono": ["JetBrains Mono", "monospace"]
+  },
+  "typeScalePx": {
+    "displayLg": { "size": 32, "lineHeight": 38, "weight": 700, "tracking": "-0.02em" },
+    "headingMd": { "size": 24, "lineHeight": 30, "weight": 700, "tracking": "-0.02em" },
+    "headingSm": { "size": 18, "lineHeight": 24, "weight": 700, "tracking": "-0.01em" },
+    "bodyMd": { "size": 14, "lineHeight": 21, "weight": 400, "tracking": "0em" },
+    "bodySm": { "size": 12, "lineHeight": 18, "weight": 500, "tracking": "0em" },
+    "labelXs": { "size": 11, "lineHeight": 14, "weight": 700, "tracking": "0.04em" },
+    "metricLg": { "size": 28, "lineHeight": 32, "weight": 800, "tracking": "-0.02em" }
+  },
+  "spacingPx": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "12": 48,
+    "24": 96
+  },
+  "borderRadiusPx": {
+    "xs": 8,
+    "sm": 12,
+    "md": 16,
+    "lg": 24,
+    "xl": 28,
+    "2xl": 32,
+    "pill": 9999
+  },
+  "boxShadow": {
+    "elev1": "0 4px 16px -4px rgba(15, 23, 42, 0.06)",
+    "elev2": "0 12px 28px -6px rgba(244, 63, 94, 0.14)",
+    "elev3": "0 24px 56px -12px rgba(15, 23, 42, 0.22)"
+  },
+  "iconographyPx": {
+    "sm": 16,
+    "md": 20,
+    "lg": 24,
+    "strokeWidth": 2
+  }
+}
