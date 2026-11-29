@@ -22,12 +22,12 @@ export const MivoCard: React.FC<MivoCardProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-[36px] transition-all ${
+      className={`relative overflow-hidden transition-all ${
         isObsidian
-          ? 'bg-slate-950/90 dark:bg-black/90 text-white border border-white/15 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)]'
+          ? 'rounded-[28px] bg-[#27272A]/95 dark:bg-[#0B0F17]/95 text-[#F8FAFC] border border-white/15 shadow-[0_24px_56px_-12px_rgba(15,23,42,0.35)]'
           : isRadiant
-          ? 'bg-gradient-to-b from-white/95 via-rose-50/60 to-white/90 dark:from-slate-900/95 dark:via-rose-950/30 dark:to-slate-950/95 text-slate-900 dark:text-white border border-white/70 dark:border-white/10 shadow-[0_20px_50px_-15px_rgba(255,51,102,0.18)]'
-          : 'bg-white/88 dark:bg-slate-900/85 text-slate-900 dark:text-white border border-white/80 dark:border-white/10 shadow-[0_16px_40px_-12px_rgba(18,36,74,0.08)]'
+          ? 'rounded-[24px] bg-gradient-to-br from-white/95 via-[#FBE8E1]/85 to-[#F8DAD6]/75 dark:from-[#27272A]/95 dark:via-[#3f1d28]/50 dark:to-[#0B0F17]/95 text-[#0F172A] dark:text-[#F8FAFC] border border-white/80 dark:border-white/12 shadow-[0_12px_28px_-6px_rgba(244,63,94,0.14)]'
+          : 'rounded-[24px] bg-white/85 dark:bg-[#27272A]/88 text-[#0F172A] dark:text-[#F8FAFC] border border-white/75 dark:border-white/12 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.06)]'
       } backdrop-blur-2xl ${className}`}
       {...props}
     >

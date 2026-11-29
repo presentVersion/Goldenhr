@@ -4,6 +4,7 @@ import { CountdownRing } from '@/components/ui/countdown-ring';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import Counter from '@/components/ui/react-bits/Counter';
 import { store, useAppStore } from '@/services/store';
 import { PROTOCOLS, ProtocolDefinition } from '@/services/protocols';
 import { SpeechProvider } from '@/services/mockProviders';
@@ -284,8 +285,10 @@ export const S3SceneGuide: React.FC = () => {
                   Maintain continuous action until cycle ends or EMS arrives.
                 </span>
               </div>
-              <div className="text-xl font-mono font-black text-amber-600 dark:text-amber-400">
-                {Math.floor(timerSeconds / 60)}:{(timerSeconds % 60).toString().padStart(2, '0')}
+              <div className="flex items-center gap-1 font-mono font-black text-amber-600 dark:text-amber-400">
+                <Counter value={Math.floor(timerSeconds / 60)} minDigits={2} fontSize={22} fontWeight={800} />
+                <span className="text-xl">:</span>
+                <Counter value={timerSeconds % 60} minDigits={2} fontSize={22} fontWeight={800} />
               </div>
             </div>
           )}

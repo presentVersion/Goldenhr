@@ -25,6 +25,8 @@ import { MapWrapper, MapPinItem } from '@/components/ui/map-wrapper';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import Counter from '@/components/ui/react-bits/Counter';
+import { Signature } from '@/components/ui/react-bits/SignaturePad';
 import { store, useAppStore } from '@/services/store';
 import { AiProvider } from '@/services/mockProviders';
 import { animateScreenEnter } from '@/lib/motion';
@@ -136,8 +138,9 @@ export const S4LiveTracker: React.FC = () => {
               <Clock className="h-3.5 w-3.5 text-rose-500" />
               <span>Estimated Arrival Time (F30)</span>
             </span>
-            <div className="text-4xl font-black numeric text-slate-900 dark:text-white tracking-tight mt-1">
-              {etaPrediction.etaMinutes} <span className="text-lg font-bold text-rose-600 dark:text-rose-400">min</span>
+            <div className="flex items-baseline gap-1.5 text-4xl font-black numeric text-slate-900 dark:text-white tracking-tight mt-1">
+              <Counter value={etaPrediction.etaMinutes} fontSize={36} fontWeight={800} />
+              <span className="text-lg font-bold text-rose-600 dark:text-rose-400">min</span>
             </div>
             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Expected at scene in 04:30
@@ -276,6 +279,14 @@ export const S4LiveTracker: React.FC = () => {
           currentStepIndex={getStageIndex()}
           orientation="vertical"
         />
+      </MivoCard>
+
+      {/* Digital Witness / Consent Signature Pad (C9) */}
+      <MivoCard waveArch="none" className="p-5 flex flex-col items-center space-y-2">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 self-start">
+          Bystander / Patient Consent Signature (C9)
+        </span>
+        <Signature corner={20} pen={55} smooth={50} />
       </MivoCard>
 
       {/* Action Row */}

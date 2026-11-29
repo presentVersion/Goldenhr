@@ -31,6 +31,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import CodeSlots from '@/components/ui/react-bits/CodeSlots';
 import { store, useAppStore } from '@/services/store';
 import { UserRole } from '@/types';
 import { animateScrollFloat } from '@/lib/scrollAnimation';
@@ -412,21 +413,27 @@ export const S6Login: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex justify-center gap-2">
-                    {otp.map((digit, idx) => (
-                      <input
-                        key={idx}
-                        type="text"
-                        maxLength={1}
-                        value={digit}
-                        onChange={(e) => {
-                          const next = [...otp];
-                          next[idx] = e.target.value;
-                          setOtp(next);
-                        }}
-                        className="w-10 h-11 text-center text-lg font-black rounded-xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-800/90 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-xs"
-                      />
-                    ))}
+                  <div className="flex justify-center py-2">
+                    <CodeSlots
+                      length={6}
+                      value={otp.join('')}
+                      onChange={(val: string) => {
+                        setOtp(val.padEnd(6, '').slice(0, 6).split(''));
+                        setError('');
+                      }}
+                      onComplete={(code: string) => {
+                        setOtp(code.split(''));
+                        store.setRole(selectedRole);
+                      }}
+                      accentColor="#F43F5E"
+                      inkColor="#FFFFFF"
+                      slotColor="#27272A"
+                      digitColor="#FFFFFF"
+                      dangerColor="#F43F5E"
+                      slotSize={44}
+                      gap={8}
+                      radius={12}
+                    />
                   </div>
 
                   {error && <p className="text-xs text-rose-600 font-bold text-center">{error}</p>}

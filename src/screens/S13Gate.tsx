@@ -3,6 +3,8 @@ import { ScanLine, RotateCw, AlertCircle, CheckCircle2, DoorClosed, DoorOpen, Sh
 import { Chip } from '@/components/ui/chip';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
+import TearTicket from '@/components/ui/react-bits/TearTicket';
+import StatusMark from '@/components/ui/react-bits/StatusMark';
 import { store, useAppStore } from '@/services/store';
 import { animateScreenEnter } from '@/lib/motion';
 
@@ -89,19 +91,45 @@ export const S13Gate: React.FC = () => {
           </div>
 
           <div className="space-y-2 pt-2 border-t border-slate-200/60 dark:border-white/10 text-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">Clinician Triage Confirmed:</span>
-              <span className={`font-black ${isTriageConfirmed ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'}`}>
-                {isTriageConfirmed ? 'Confirmed (ESI 2)' : 'Pending Clinician'}
-              </span>
-            </div>
+            <StatusMark
+              status={isTriageConfirmed ? 'done' : 'running'}
+              label={isTriageConfirmed ? 'Clinician Triage Confirmed (ESI 2)' : 'Waiting for Clinician Triage'}
+              doneColor="#10B981"
+              size={18}
+              strike={false}
+            />
+            <StatusMark
+              status={hasVerifiedDoc ? 'done' : 'pending'}
+              label={hasVerifiedDoc ? 'Patient ID Verified at Desk' : 'Pending Verification'}
+              doneColor="#10B981"
+              size={18}
+              strike={false}
+            />
+          </div>
 
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">Patient ID Verified:</span>
-              <span className={`font-black ${hasVerifiedDoc ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'}`}>
-                {hasVerifiedDoc ? 'Verified at Desk' : 'Pending Verification'}
-              </span>
-            </div>
+          <div className="pt-2 flex justify-center">
+            <TearTicket
+              width={440}
+              height={180}
+              stubSize={130}
+              radius={20}
+              background="#27272A"
+              color="#F8FAFC"
+              onTear={handleOpenRoom}
+              stub={
+                <div className="text-center space-y-1">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#D4F933]">FAST-TRACK PASS</div>
+                  <div className="text-sm font-black">BAY 01</div>
+                  <div className="text-[10px] text-slate-400">Pull to open gate</div>
+                </div>
+              }
+            >
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-rose-400">AMBULANCE CAPSULE</span>
+                <h3 className="text-lg font-black">{activeCase?.id || 'GH-2026-8812'}</h3>
+                <p className="text-xs text-slate-300">Tear stub to authorize emergency barrier</p>
+              </div>
+            </TearTicket>
           </div>
 
           <div className="pt-2">

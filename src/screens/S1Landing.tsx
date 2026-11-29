@@ -72,12 +72,12 @@ export const S1Landing: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full flex-1 flex flex-col items-center justify-between min-h-[calc(100vh-72px)] overflow-hidden bg-gradient-to-b from-rose-50/50 via-slate-50 to-slate-100 dark:from-[#0a0710] dark:via-[#070b12] dark:to-[#04060a] text-slate-900 dark:text-slate-100 transition-colors"
+      className="relative w-full flex-1 flex flex-col items-center justify-between min-h-[calc(100vh-72px)] overflow-hidden bg-ambient-mesh dark:bg-command-mesh text-[#0F172A] dark:text-[#F8FAFC] transition-colors"
     >
-      {/* Grand Ethereal Mivo Radiant Aurora Mesh Gradients */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[750px] rounded-full bg-gradient-to-br from-rose-500/25 via-pink-400/20 to-amber-300/15 blur-[140px] pointer-events-none -translate-y-1/3" />
-      <div className="absolute top-1/4 right-0 w-[600px] h-[600px] rounded-full bg-gradient-to-bl from-amber-400/20 via-rose-400/10 to-transparent blur-[130px] pointer-events-none" />
-      <div className="absolute -bottom-20 left-10 w-[700px] h-[700px] rounded-full bg-gradient-to-tr from-cyan-500/15 via-teal-400/10 to-transparent blur-[140px] pointer-events-none" />
+      {/* Grand Ethereal Mivo Radiant Red-Pinkish Mesh Gradients (Pixel-Measured Stops) */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[750px] rounded-full bg-gradient-to-br from-[#F67868]/30 via-[#FBC6CA]/35 to-[#FDE6DA]/25 blur-[140px] pointer-events-none -translate-y-1/3" />
+      <div className="absolute top-1/4 right-0 w-[600px] h-[600px] rounded-full bg-gradient-to-bl from-[#F43F5E]/20 via-[#F8DAD6]/25 to-transparent blur-[130px] pointer-events-none" />
+      <div className="absolute -bottom-20 left-10 w-[700px] h-[700px] rounded-full bg-gradient-to-tr from-[#D5B8EA]/25 via-[#FBE3FC]/20 to-transparent blur-[140px] pointer-events-none" />
 
       {/* Top Demo Simulation Banner (Zero Aadhaar Non-Negotiable) */}
       <div className="relative z-10 w-full bg-slate-950/90 text-white backdrop-blur-xl py-2 px-4 text-center border-b border-white/10 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-semibold shadow-sm">

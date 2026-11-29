@@ -68,27 +68,28 @@ export const AmbientAuraCanvas: React.FC<AmbientAuraCanvasProps> = ({
       time += 0.01;
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Draw glowing volumetric light orbs
-      const orbColor = theme === 'command' ? 'rgba(0, 180, 200, 0.12)' : 'rgba(0, 180, 200, 0.08)';
+      // 1. Draw glowing volumetric light orbs (Mivo Coral-Rose & Blush-Lavender)
+      const orbColor = theme === 'command' ? 'rgba(244, 63, 94, 0.16)' : 'rgba(246, 120, 104, 0.18)';
       const orbGradient = ctx.createRadialGradient(
         mouseX,
         mouseY,
         10,
         mouseX,
         mouseY,
-        Math.min(width, height) * 0.5
+        Math.min(width, height) * 0.52
       );
       orbGradient.addColorStop(0, orbColor);
+      orbGradient.addColorStop(0.5, theme === 'command' ? 'rgba(213, 184, 234, 0.08)' : 'rgba(251, 198, 202, 0.18)');
       orbGradient.addColorStop(1, 'transparent');
 
       ctx.fillStyle = orbGradient;
       ctx.fillRect(0, 0, width, height);
 
-      // Secondary floating ambient light orb
+      // Secondary floating ambient light orb (Blush Lavender)
       const orb2X = width * 0.2 + Math.sin(time * 0.8) * 80;
       const orb2Y = height * 0.3 + Math.cos(time * 0.6) * 60;
-      const orb2Gradient = ctx.createRadialGradient(orb2X, orb2Y, 20, orb2X, orb2Y, width * 0.4);
-      orb2Gradient.addColorStop(0, theme === 'command' ? 'rgba(31, 95, 168, 0.16)' : 'rgba(31, 95, 168, 0.06)');
+      const orb2Gradient = ctx.createRadialGradient(orb2X, orb2Y, 20, orb2X, orb2Y, width * 0.45);
+      orb2Gradient.addColorStop(0, theme === 'command' ? 'rgba(6, 182, 212, 0.12)' : 'rgba(213, 184, 234, 0.22)');
       orb2Gradient.addColorStop(1, 'transparent');
       ctx.fillStyle = orb2Gradient;
       ctx.fillRect(0, 0, width, height);

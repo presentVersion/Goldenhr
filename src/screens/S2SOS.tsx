@@ -28,6 +28,8 @@ import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoSeveritySlider } from '@/components/ui/mivo-severity-slider';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
 import SlideCommit from '@/components/ui/react-bits/SlideCommit';
+import VoicePill from '@/components/ui/react-bits/VoicePill';
+import Stepper, { Step } from '@/components/ui/react-bits/Stepper';
 import { store, useAppStore } from '@/services/store';
 import { SpeechProvider } from '@/services/mockProviders';
 import { animateScreenEnter } from '@/lib/motion';
@@ -313,46 +315,59 @@ export const S2SOS: React.FC = () => {
         </div>
       </div>
 
-      {/* Voice Note with Live Visualizer */}
-      <div className="relative z-10 space-y-2">
-        <button
-          type="button"
-          onClick={handleToggleRecord}
-          className={`w-full flex items-center justify-center gap-3 p-3.5 rounded-2xl border transition-all ${
-            isRecording
-              ? 'bg-rose-600 text-white border-rose-700 shadow-lg animate-pulse'
-              : 'glass-specular text-slate-900 dark:text-white border-slate-200 dark:border-white/10 hover:border-rose-400'
-          }`}
-        >
-          {isRecording ? (
-            <>
-              <Square className="h-4 w-4 fill-current" />
-              <span className="text-xs font-bold">Recording Voice ({recordDuration}s) — Tap to Finish</span>
-            </>
-          ) : (
-            <>
-              <Mic className="h-4 w-4 text-rose-500" />
-              <span className="text-xs font-bold">
-                {voiceTranscript ? 'Re-record Voice Note' : 'Record Voice Note (Telugu, Hindi, English)'}
-              </span>
-            </>
-          )}
-        </button>
-
-        {isRecording && (
-          <div className="flex items-center justify-center gap-1.5 py-1.5">
-            {[40, 75, 90, 50, 100, 65, 85, 45, 95, 60].map((h, i) => (
-              <span
-                key={i}
-                className="w-1.5 bg-rose-600 rounded-full animate-pulse"
-                style={{ height: `${h * 0.28}px`, animationDelay: `${i * 0.1}s` }}
-              />
-            ))}
+      {/* Voice Note with React Bits VoicePill (C2) + Stepper (C4) */}
+      <div className="relative z-10 space-y-3">
+        <div className="glass-panel p-4 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+              Voice Triage Dictation (C2)
+            </span>
+            <span className="text-xs font-semibold text-slate-900 dark:text-white">
+              Tap or hold pill to dictate symptoms (Telugu, Hindi, English)
+            </span>
           </div>
-        )}
+          <VoicePill
+            accentColor="#D4F933"
+            iconColor="#FFFFFF"
+            background="#27272A"
+            size={36}
+            shape="pill"
+            showTime
+            waveform
+            slideToCancel
+            mode="auto"
+            onStart={() => setIsRecording(true)}
+            onStop={async () => {
+              setIsRecording(false);
+              const res = await SpeechProvider.transcribeAudio(new Blob(), currentLanguage);
+              setVoiceTranscript(res.transcript);
+              setHasVoiceAiSuggestion(true);
+              setEmergencyType('accident');
+            }}
+          />
+        </div>
+
+        <Stepper
+          initialStep={1}
+          theme="light"
+          accentColor="#F43F5E"
+          width="100%"
+          showFooter={false}
+          radius={24}
+        >
+          <Step title="Location & Injury">
+            <p className="text-xs text-slate-600 dark:text-slate-300">GPS locked (±12 m) and pain zone mapped on 3D Twin.</p>
+          </Step>
+          <Step title="Severity & Checks">
+            <p className="text-xs text-slate-600 dark:text-slate-300">ESI Severity {severityVal}/10 configured with bystander checks.</p>
+          </Step>
+          <Step title="Dispatch & Notify">
+            <p className="text-xs text-slate-600 dark:text-slate-300">Ready to alert nearest ICU Ambulance and receiving trauma bay.</p>
+          </Step>
+        </Stepper>
 
         {voiceTranscript && (
-          <div className="p-3 bg-rose-500/10 dark:bg-rose-500/20 rounded-xl border border-rose-500/30 text-xs text-slate-900 dark:text-white flex items-start gap-2.5">
+          <div className="p-3.5 bg-[#F8DAD6]/40 dark:bg-rose-500/20 rounded-2xl border border-rose-500/30 text-xs text-slate-900 dark:text-white flex items-start gap-2.5">
             <Sparkles className="h-4 w-4 text-rose-500 mt-0.5 flex-shrink-0" />
             <div className="flex-1">
               <span className="font-bold text-[10px] uppercase text-rose-600 dark:text-rose-300 block">AI Transcript (mock)</span>
