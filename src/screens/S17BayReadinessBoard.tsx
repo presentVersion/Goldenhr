@@ -14,6 +14,9 @@ import { CountdownRing } from '@/components/ui/countdown-ring';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import HoldConfirmButton from '@/components/ui/HoldConfirmButton';
+import StatusMark from '@/components/ui/react-bits/StatusMark';
+import { notifyWithUndo } from '@/lib/undoToast';
 import { store, useAppStore } from '@/services/store';
 import { Bay } from '@/types';
 import { animateScreenEnter } from '@/lib/motion';
@@ -52,10 +55,12 @@ export const S17BayReadinessBoard: React.FC = () => {
 
   const handleMarkReady = (bayId: string) => {
     store.releaseBay(bayId);
+    notifyWithUndo(`Bay ${bayId} marked READY`, () => store.lockBay(bayId));
   };
 
   const handleRelease = (bayId: string) => {
     store.releaseBay(bayId);
+    notifyWithUndo(`Bay hold released on ${bayId}`, () => store.lockBay(bayId));
   };
 
   return (
@@ -188,24 +193,31 @@ export const S17BayReadinessBoard: React.FC = () => {
               </div>
 
               {/* Quick Actions */}
-              <div className="pt-2 border-t border-slate-200/60 dark:border-white/10 flex gap-2">
-                {bay.status !== 'free' && (
+              <div className="pt-2 border-t border-slate-200/60 dark:border-white/10 space-y-2">
+                <StatusMark
+                  status={bay.status === 'free' ? 'done' : 'running'}
+                  label={bay.status === 'free' ? 'Bay Ready for Intake' : 'Bay Prep / Hold Active'}
+                  doneColor="#10B981"
+                  size={16}
+                  strike={false}
+                />
+                <div className="flex flex-wrap gap-2">
+                  {bay.status !== 'free' && (
+                    <HoldConfirmButton
+                      label="Release"
+                      variant="obsidian"
+                      onConfirm={() => handleRelease(bay.id)}
+                    />
+                  )}
+
                   <button
                     type="button"
-                    onClick={() => handleRelease(bay.id)}
-                    className="flex-1 py-2 text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-xl border border-slate-200 dark:border-white/10"
+                    onClick={() => handleMarkReady(bay.id)}
+                    className="flex-1 py-2.5 px-4 text-xs font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-full shadow-xs"
                   >
-                    Release
+                    Mark Ready
                   </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => handleMarkReady(bay.id)}
-                  className="flex-1 py-2 text-xs font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl shadow-xs"
-                >
-                  Mark Ready
-                </button>
+                </div>
               </div>
             </MivoCard>
           ))}

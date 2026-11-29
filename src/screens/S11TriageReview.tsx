@@ -17,6 +17,9 @@ import { HolographicAiOrb } from '@/components/ui/holographic-ai-orb';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import PinnedCaseStrip from '@/components/ui/PinnedCaseStrip';
+import CaseFramedGlow from '@/components/ui/CaseFramedGlow';
+import SlideCommit from '@/components/ui/react-bits/SlideCommit';
 import { store, useAppStore } from '@/services/store';
 import { AiProvider, PmjayEligibilityProvider } from '@/services/mockProviders';
 import { animateScreenEnter } from '@/lib/motion';
@@ -52,7 +55,17 @@ export const S11TriageReview: React.FC = () => {
   };
 
   return (
-    <div ref={containerRef} className="w-full max-w-[1400px] mx-auto p-4 md:p-8 space-y-6 pb-28 text-slate-900 dark:text-slate-100">
+    <div ref={containerRef} className="relative w-full max-w-[1400px] mx-auto p-4 md:p-8 space-y-6 pb-28 text-slate-900 dark:text-slate-100">
+      <CaseFramedGlow tone="critical" triggerKey={activeCase?.id} />
+      <PinnedCaseStrip
+        caseAlias={activeCase?.location_name || 'Incoming Trauma Patient'}
+        severityLabel={`ESI ${selectedEsi} • TRIAGE`}
+        severityLevel={selectedEsi === '1' || selectedEsi === '2' ? 'critical' : 'watch'}
+        etaMinutes={8}
+        nextStep="Confirm Triage & Assign Bay"
+        allergies={['Penicillin']}
+        bayStatus="Pre-Alerted"
+      />
       {/* Top Banner with Pre-Alert Info */}
       <MivoCard waveArch="top" className="p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -207,10 +220,23 @@ export const S11TriageReview: React.FC = () => {
             )}
 
             {/* Confirm & Move to Room Kit */}
-            <div className="pt-2">
+            <div className="pt-2 space-y-3">
+              <div className="flex justify-center">
+                <SlideCommit
+                  label={`Slide to Confirm ESI ${selectedEsi}`}
+                  doneLabel="Triage Confirmed"
+                  onConfirm={handleConfirmTriage}
+                  trackColor="#27272A"
+                  handleColor="#F43F5E"
+                  successColor="#10B981"
+                  width={340}
+                  height={52}
+                  radius={26}
+                />
+              </div>
               <MivoButton
                 label={`CONFIRM TRIAGE (ESI LEVEL ${selectedEsi})`}
-                sublabel="Locks Bay & routes to Room & Kit Assignment (S18)"
+                sublabel="Single-tap fallback • Locks Bay & routes to Room & Kit Assignment"
                 onClick={handleConfirmTriage}
                 variant="emergency"
                 size="md"

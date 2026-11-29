@@ -15,6 +15,8 @@ import { StageStepper, StepItem } from '@/components/ui/stage-stepper';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import StatusMark from '@/components/ui/react-bits/StatusMark';
+import { notifyWithUndo } from '@/lib/undoToast';
 import { store, useAppStore } from '@/services/store';
 import { AiProvider } from '@/services/mockProviders';
 import { animateScreenEnter } from '@/lib/motion';
@@ -46,6 +48,10 @@ export const S18ChargeNurseRoomKit: React.FC = () => {
   const handleApproveAssignment = () => {
     setApproved(true);
     setPrepStep(2);
+    notifyWithUndo(`Trauma Kit approved for ${selectedRoom}`, () => {
+      setApproved(false);
+      setPrepStep(1);
+    });
     setTimeout(() => {
       store.setScreen('S17');
     }, 400);

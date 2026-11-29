@@ -64,6 +64,8 @@ export const S10CommandMap: React.FC = () => {
   const handleSelectCase = (id: string) => {
     setSelectedCaseId(id);
     store.setActiveCase(id);
+    const el = document.getElementById(`queue-card-${id}`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   const handleDispatch = () => {
@@ -284,6 +286,7 @@ export const S10CommandMap: React.FC = () => {
                 return (
                   <div
                     key={c.id}
+                    id={`queue-card-${c.id}`}
                     onClick={() => handleSelectCase(c.id)}
                     className={`p-2.5 rounded-2xl border transition-all cursor-pointer ${
                       isSelected

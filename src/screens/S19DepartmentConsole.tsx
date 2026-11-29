@@ -14,6 +14,8 @@ import { Chip } from '@/components/ui/chip';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import StatusMark from '@/components/ui/react-bits/StatusMark';
+import Stepper, { Step } from '@/components/ui/react-bits/Stepper';
 import { store, useAppStore } from '@/services/store';
 import { animateScreenEnter } from '@/lib/motion';
 
@@ -170,10 +172,45 @@ export const S19DepartmentConsole: React.FC = () => {
               </div>
 
               {/* Workflow Step Actions */}
-              <div className="space-y-2 pt-2">
-                <span className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
-                  Update Department Readiness State
-                </span>
+              <div className="space-y-3 pt-2">
+                <StatusMark
+                  status={selectedPing.status === 'ready' ? 'done' : 'running'}
+                  label={`Department Readiness: ${selectedPing.status.replace('_', ' ').toUpperCase()}`}
+                  doneColor="#10B981"
+                  size={18}
+                  strike={false}
+                />
+                <Stepper
+                  step={
+                    selectedPing.status === 'pending'
+                      ? 1
+                      : selectedPing.status === 'acknowledged'
+                      ? 2
+                      : selectedPing.status === 'prep_started'
+                      ? 2
+                      : 3
+                  }
+                  onStepChange={(s: number) => {
+                    if (s === 1) handleUpdateStatus(selectedPing.id, 'acknowledged');
+                    else if (s === 2) handleUpdateStatus(selectedPing.id, 'prep_started');
+                    else handleUpdateStatus(selectedPing.id, 'ready');
+                  }}
+                  theme="light"
+                  accentColor="#10B981"
+                  width="100%"
+                  showFooter={false}
+                  radius={20}
+                >
+                  <Step>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">Acknowledge incoming department alert.</p>
+                  </Step>
+                  <Step>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">Suite prep & specialist notification active.</p>
+                  </Step>
+                  <Step>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">Suite ready for trauma handoff.</p>
+                  </Step>
+                </Stepper>
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
