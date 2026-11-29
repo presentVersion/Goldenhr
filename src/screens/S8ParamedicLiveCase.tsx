@@ -31,6 +31,9 @@ import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
 import { GsapCounter } from '@/components/ui/gsap-counter';
+import PinnedCaseStrip from '@/components/ui/PinnedCaseStrip';
+import PeekSheet from '@/components/ui/PeekSheet';
+import CaseFramedGlow from '@/components/ui/CaseFramedGlow';
 import { store, useAppStore } from '@/services/store';
 import { AiProvider } from '@/services/mockProviders';
 import { generateCaseCapsule } from '@/services/capsule';
@@ -130,6 +133,26 @@ export const S8ParamedicLiveCase: React.FC = () => {
       ref={containerRef}
       className="relative w-full max-w-[1340px] mx-auto p-4 md:p-8 space-y-6 pb-28 text-slate-900 dark:text-slate-100"
     >
+      <CaseFramedGlow tone="critical" triggerKey={activeCase?.id} />
+      <PinnedCaseStrip
+        caseAlias={activeCase?.location_name || 'Matthew Johnson (26yo)'}
+        severityLabel="ESI 1 • CRITICAL"
+        severityLevel="critical"
+        etaMinutes={5}
+        nextStep="Confirm En-Route Handoff"
+        allergies={['Penicillin']}
+        bayStatus="Bay 01 Reserved"
+      />
+      <PeekSheet
+        title="Secondary Case Context & Pre-Arrival Notes"
+        peekSummary="Tap Details or drag handle to inspect allergies, incident notes & ECG summary."
+        defaultSnap="peek"
+      >
+        <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+          <p><strong>Blood Group:</strong> O-Negative • Crossmatch Requested</p>
+          <p><strong>Pre-Hospital Note:</strong> Anterior STEMI suspected; 12-lead ECG attached in dossier.</p>
+        </div>
+      </PeekSheet>
       {/* Top Protocol Status Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-white/10">
         <div>

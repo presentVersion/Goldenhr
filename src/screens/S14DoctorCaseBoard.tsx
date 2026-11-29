@@ -25,6 +25,8 @@ import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
 import Folder from '@/components/ui/react-bits/Folder';
+import PinnedCaseStrip from '@/components/ui/PinnedCaseStrip';
+import CaseFramedGlow from '@/components/ui/CaseFramedGlow';
 import { store, useAppStore } from '@/services/store';
 import { animateScreenEnter } from '@/lib/motion';
 
@@ -70,6 +72,16 @@ export const S14DoctorCaseBoard: React.FC = () => {
       ref={containerRef}
       className="relative w-full min-h-[calc(100vh-72px)] p-4 md:p-8 space-y-6 pb-28 text-slate-900 dark:text-slate-100"
     >
+      <CaseFramedGlow tone="critical" triggerKey={activeCase?.id} />
+      <PinnedCaseStrip
+        caseAlias={activeCase?.location_name || 'Matthew Johnson (26yo)'}
+        severityLabel="ESI 1 • INCOMING"
+        severityLevel="critical"
+        etaMinutes={5}
+        nextStep="Lock Trauma Bay 1"
+        allergies={['Penicillin']}
+        bayStatus={`Bay Hold (${bayHoldRemaining}s)`}
+      />
       {/* Header with Forecast Chip */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-white/10">
         <div>

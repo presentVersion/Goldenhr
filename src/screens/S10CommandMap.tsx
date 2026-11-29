@@ -36,6 +36,8 @@ import { Tick02Icon, Delete02Icon } from '@hugeicons/core-free-icons';
 import { MivoCard } from '@/components/ui/mivo-card';
 import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
+import PinnedCaseStrip from '@/components/ui/PinnedCaseStrip';
+import CaseFramedGlow from '@/components/ui/CaseFramedGlow';
 import { store, useAppStore } from '@/services/store';
 import { animateScreenEnter } from '@/lib/motion';
 
@@ -197,8 +199,20 @@ export const S10CommandMap: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full min-h-[calc(100vh-72px)] bg-slate-100 dark:bg-[#070b12] text-slate-900 dark:text-slate-100 flex flex-col overflow-hidden transition-colors"
+      className="relative w-full min-h-[calc(100vh-72px)] bg-ambient-mesh dark:bg-command-mesh text-slate-900 dark:text-slate-100 flex flex-col overflow-hidden transition-colors"
     >
+      <CaseFramedGlow tone="critical" triggerKey={activeCase?.id} />
+      <div className="relative z-20 px-4 md:px-6 pt-3">
+        <PinnedCaseStrip
+          caseAlias={activeCase?.location_name || 'Matthew Johnson (26yo)'}
+          severityLabel="ESI 1 • ACTIVE DISPATCH"
+          severityLevel="critical"
+          etaMinutes={15}
+          nextStep="Dispatch Cardiohelp ICU"
+          allergies={['Penicillin']}
+          bayStatus="Resuscitation Bay 1"
+        />
+      </div>
       {/* Top Ambient Glows */}
       <div className="absolute top-0 right-1/4 w-[600px] h-[300px] rounded-full bg-rose-500/10 blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 w-[500px] h-[300px] rounded-full bg-cyan-500/10 blur-[100px] pointer-events-none" />

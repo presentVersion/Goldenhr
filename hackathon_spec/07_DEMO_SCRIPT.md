@@ -24,3 +24,9 @@
    - On `S18`, confirm AI-prepped polytrauma & STEMI medication kits (`mivo-jelly-medications.jpg`).
 6. **Role 6 — Volunteer & Admin Audit (`S21` → `S24` → `S25`):**
    - View 500m AED radar (`S21`), KPI `Counter` tiles (`S24`), and immutable break-glass audit trail (`S25`).
+
+---
+
+## 2. Demo MVP Interaction & Motion Focus
+- **Interactions (`05_COMPONENTS.md`):** `I1` (Peek Sheet over map), `I2` (Pinned Case Strip on crew/doctor screens), and `I3` (`SlideCommit` `C3` swipe-to-confirm with single-pointer fallback).
+- **Micro-Interactions (`04_MOTION.md`):** `M1` (Case-framed glow sweep), `M2` (Crew notification slide), `M3` (Counter deck arrival), and `M4` (Accept by swipe).

@@ -14,3 +14,4 @@
 7. [ ] **3D Asset Integrity:** Hero 3D visuals render `>= 320px` height or `16:9` with no heavy dark scrims (`opacity > 0.25`).
 8. [ ] **Privacy & Safety:** Zero Aadhaar fields; `"SIMULATED DATA"` pill visible on staff screens; clinical disclaimer visible on `S8`, `S9`, `S11`, `S16`.
 9. [ ] **Build Gate:** `npm run build` (`tsc -b && vite build`) passes with 0 errors.
+10. [ ] **WCAG 2.5.1 & Motion Safety:** Every swipe/drag/hold has a visible single-pointer button fallback; sheets drag only from handle; at most 1 looping animation on screen; `M1` glow stays `<= 0.35` opacity behind text.
