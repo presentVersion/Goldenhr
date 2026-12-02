@@ -21,10 +21,11 @@
 
 ---
 
-## 2. Breakpoint & Shell Rules
-- **Mobile (`390px–767px`):** `4`-col grid, `16px` horizontal outer margin, `12px` gutter, `96px` bottom clearance above `LiquidNavigationDock`.
-- **Tablet (`768px–1023px`):** `8`-col grid, `24px` outer margin, `16px` gutter.
-- **Desktop (`1280px–1440px` max):** `12`-col grid, `24px` outer margin, `20px` gutter. Command views (`S10`) use `64px` left vertical dock + `4 / 5 / 3` 3-column split.
+## 2. Breakpoint, Device Posture & Chain-of-Survival Spine
+- **Mobile-First Phone Only (`390px–767px`, `>= 48px` touch targets):** Bystander (`S3`), Volunteer (`S21`), Ambulance Crew (`S8`, `S9`), Receiving Doctor (`S14`, `S15`), Charge Nurse (`S17`, `S18`). `4`-col grid, `16px` margin, `12px` gutter, `96px` bottom clearance.
+- **Desktop Only (`1280px–1440px`):** Call-Centre Dispatcher (`S10`) and Hospital Counter (`S12`).
+- **Chain-of-Survival Progress Strip (`ChainOfSurvivalStrip`):** Every core screen displays the 6-link spine (`1. Recognition -> 2. Early CPR -> 3. Early Defibrillation -> 4. Advanced Care -> 5. Hospital Care -> 6. Recovery`).
+- **Side Features (No Primary Nav):** `S2`, `S5`, `S13` (mock), `S20`, `S22`.
 
 ---
 

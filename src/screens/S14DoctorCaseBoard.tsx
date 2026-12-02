@@ -27,6 +27,7 @@ import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
 import Folder from '@/components/ui/react-bits/Folder';
 import PinnedCaseStrip from '@/components/ui/PinnedCaseStrip';
 import CaseFramedGlow from '@/components/ui/CaseFramedGlow';
+import ChainOfSurvivalStrip from '@/components/ui/ChainOfSurvivalStrip';
 import { store, useAppStore } from '@/services/store';
 import { animateScreenEnter } from '@/lib/motion';
 
@@ -73,6 +74,7 @@ export const S14DoctorCaseBoard: React.FC = () => {
       className="relative w-full min-h-[calc(100vh-72px)] p-4 md:p-8 space-y-6 pb-28 text-slate-900 dark:text-slate-100"
     >
       <CaseFramedGlow tone="critical" triggerKey={activeCase?.id} />
+      <ChainOfSurvivalStrip activeLink={5} />
       <PinnedCaseStrip
         caseAlias={activeCase?.location_name || 'Matthew Johnson (26yo)'}
         severityLabel="ESI 1 • INCOMING"

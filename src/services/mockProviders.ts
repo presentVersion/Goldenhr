@@ -169,7 +169,7 @@ export const AiProvider = {
       modelLevel,
       confidence: 0.88,
       explanation: modelLevel !== ruleLevel ? 'Model flags early hypoperfusion risk from tachycardia trajectory' : 'Model agrees with ESI Rule assessment',
-      source: 'Triage Model v0 (mock)',
+      source: 'Triage Classifier v0 (mock • not validated)',
     };
   },
 

@@ -19,6 +19,7 @@ import { MivoButton } from '@/components/ui/mivo-button';
 import { MivoPillTag } from '@/components/ui/mivo-pill-tag';
 import PinnedCaseStrip from '@/components/ui/PinnedCaseStrip';
 import CaseFramedGlow from '@/components/ui/CaseFramedGlow';
+import ChainOfSurvivalStrip from '@/components/ui/ChainOfSurvivalStrip';
 import SlideCommit from '@/components/ui/react-bits/SlideCommit';
 import { store, useAppStore } from '@/services/store';
 import { AiProvider, PmjayEligibilityProvider } from '@/services/mockProviders';
@@ -57,6 +58,7 @@ export const S11TriageReview: React.FC = () => {
   return (
     <div ref={containerRef} className="relative w-full max-w-[1400px] mx-auto p-4 md:p-8 space-y-6 pb-28 text-slate-900 dark:text-slate-100">
       <CaseFramedGlow tone="critical" triggerKey={activeCase?.id} />
+      <ChainOfSurvivalStrip activeLink={5} />
       <PinnedCaseStrip
         caseAlias={activeCase?.location_name || 'Incoming Trauma Patient'}
         severityLabel={`ESI ${selectedEsi} • TRIAGE`}

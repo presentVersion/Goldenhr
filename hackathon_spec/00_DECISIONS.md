@@ -6,7 +6,7 @@
 
 ## 1. Hackathon Identity
 - **Product Name:** GoldenHour AI
-- **Problem Statement / Track:** Clinical Emergency Response & Pre-Hospital Coordination OS (India)
+- **Problem Statement / Track:** Chain-of-Survival Pre-Hospital & Hospital Emergency Coordination OS (India)
 - **Team:** GoldenHour Engineering & Design
 - **Frontend Stack:** React 19 + TypeScript + Vite + Tailwind CSS + Motion (`motion/react`) + GSAP + Lenis + Leaflet + Recharts + Lucide / HugeIcons
 
@@ -21,43 +21,34 @@
 
 ---
 
-## 3. Scope Cut: Must-Build vs Mock-Only vs Excluded
+## 3. Scope Cut, Device Posture & Settled Conflicts
 
-### 3.1 Must-Build (Interactive Frontend + State Store)
-- All 25 screens (`S1`–`S25`) navigable via case state, role switcher, and Demo Switcher HUD.
-- All 9 tactile components (`C1`–`C9`) integrated verbatim from their `.txt` sources.
-- Mivo Liquid Glass visual system with exact pixel-measured red-pinkish radiant mesh (`#F67868`, `#FBC6CA`, `#F8DAD6`, `#FDE6DA`, `#D5B8EA`), frosted `24px` blur surfaces, and `#27272A` / `#0B0F17` obsidian focal cards.
-- 3D Anatomical Trauma Twin (`mivo-anatomical-scan.jpg`) with interactive hotspot selection.
-- 4-Step CPR + 10 Indian Emergency First-Aid Protocols (`09_FIRST_AID_CONTENT.json`).
-- Offline-first case queue simulation + live 110 BPM CPR metronome.
+### 3.1 Core Direction (Chain-of-Survival First)
+- **Primary Spine:** Every core screen maps to one of the 6 Chain-of-Survival links:
+  1. Recognition & Activation
+  2. Early CPR
+  3. Early Defibrillation
+  4. Advanced Care & Transport
+  5. Hospital & Post-Arrest Care
+  6. Recovery & Learning
+- **Primary Case Entry:** Helpline / call-centre intake (`N3`) creates cases and dispatches crews manually (`ESI 1–5`). Patient SOS (`F1`), file uploads (`F10`), and ambulance booking are **side features** (excluded from primary navigation).
+- **Device Posture (`>= 48px` Touch Targets):**
+  - **Phone Only (One-Handed Portrait):** Bystander (`S3`), Volunteer (`S21`), Ambulance Crew (`S8`, `S9`), Receiving Doctor (`S14`, `S15`), Charge Nurse (`S17`, `S18`). Assume NO tablets or on-board ambulance hardware.
+  - **Desktop Only:** Call-Centre Dispatcher (`S10`) and Hospital Counter (`S12`).
 
-### 3.2 Mock-Only Providers (Labeled `(mock)` in UI & Code)
-- `AbhaProvider` (ABDM M1/M2 health ID lookup)
-- `PmjayEligibilityProvider` (Ayushman Bharat eligibility verification)
-- `SmsGatewayProvider` (Offline SMS dispatch fallback)
-- `NotificationProvider` (Push alerts & department paging)
-- `AiProvider` (ESI triage suggestion, doctor matching, ETA prediction — governed by `APP_CONFIG.AI_ENABLED`)
-- `SpeechProvider` (Telugu/Hindi/English voice transcription & TTS)
-- `TranslationProvider` (Live multilingual UI switching: `en`, `te`, `hi`)
-
-### 3.3 Explicitly Excluded / Not Approved
-- **Aadhaar Collection:** Strictly forbidden across all forms and seed data.
-- **Unapproved Features:** `F38` and `F39` are marked `not approved` in `03_FEATURES_AND_AI.md` — do NOT build them.
-- **Real Backend / Real Hospital EHR / Real 108 Dispatch:** Mocked cleanly via local reactive store (`src/services/store.ts`).
+### 3.2 Settled Conflict Resolutions
+- **Silence Alarm (`F7`):** `30 s` and `90 s` thresholds + SMS heartbeat (`N14`).
+- **Severity (`F4`):** `ESI 1–5` with manual dispatcher assignment (no auto-dispatch).
+- **AED Radar (`F27`):** Core feature under Link 3 (Early Defibrillation).
+- **3D Pain Mapping (`F3`), Biometrics (`F25`), Full 3D Dossier (`F19`), `F38`, `F39`:** Cut / excluded from core demo (`F19` replaced by one-screen MIST-style handoff summary `N5`).
+- **Gate / Security Screen (`S13`):** Removed from 6-role demo; counter desk (`S12`) replaces it, and `F15` becomes ambulance entry & handover QR scan.
 
 ---
 
-## 4. Visual & Accessibility Overrides Settled
-- **Primary Canvas:** Light Porcelain (`#FAFAFA` / `#F8FAFC`) with radiant red-pinkish top mesh is the default primary mode for daytime outdoor emergency legibility; Deep Obsidian (`#27272A` / `#0B0F17`) is used for focal progress cards, `VoicePill`, `SlideCommit`, and dark mode.
-- **Neon-Lime Contrast Rule:** `#D4F933` MUST NEVER be used as text on white/porcelain (`1.21:1` contrast failure). It may ONLY be used as a fill behind `#0F172A` dark text (`14.79:1`) or as an active stroke/ring on `#27272A` / `#0B0F17` (`15.89:1`).
-- **Doctor Direct Access:** `S14` Doctor Case Board exposes patient 3D dossier (`C6` `Folder`) immediately with zero break-glass gatekeeping; break-glass audit entries are logged automatically to `S25`.
-
----
-
-## 5. Primary 6-Role Demo Path
-1. **Bystander (`S1` → `S2` → `S3` → `S4` → `S5`)**
-2. **Ambulance Crew (`S6` → `S8` → `S9`)**
-3. **Dispatcher (`S10`)**
-4. **Hospital Triage & Desk & Gate (`S11` → `S12` → `S13`)**
-5. **Doctor & Charge Nurse & Dept Head (`S14` → `S15` → `S16` → `S17` → `S18` → `S19`)**
-6. **Volunteer & Hospital Admin (`S20`–`S22` → `S23` → `S24` → `S25`)**
+## 4. Six Demo Logins (No Security or Family Login)
+1. **Bystander (`Phone`):** `S3` (Early CPR + `F27` AED Radar)
+2. **Ambulance Crew (`Phone`):** `S8` → `S9` (Crew phone case view, manual vitals, MIST handover `N5` + equipment line `N6`)
+3. **Call-Centre Dispatcher (`Desktop`):** `S10` (`N3` helpline intake, `ESI 1–5` dispatch, `N1` transfer, `N2` diversion)
+4. **Receiving Doctor (`Phone`):** `S14` → `S15` (Pre-alert, `F12` specialty match suggestion, `F20` bay hold, `N5` handoff)
+5. **Charge Nurse (`Phone`):** `S17` → `S18` (Bay readiness & kit prep)
+6. **Hospital Counter (`Desktop`):** `S11` → `S12` (Triage reception, counter desk, `F15` handover QR)

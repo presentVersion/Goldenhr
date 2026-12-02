@@ -34,6 +34,7 @@ import { GsapCounter } from '@/components/ui/gsap-counter';
 import PinnedCaseStrip from '@/components/ui/PinnedCaseStrip';
 import PeekSheet from '@/components/ui/PeekSheet';
 import CaseFramedGlow from '@/components/ui/CaseFramedGlow';
+import ChainOfSurvivalStrip from '@/components/ui/ChainOfSurvivalStrip';
 import { store, useAppStore } from '@/services/store';
 import { AiProvider } from '@/services/mockProviders';
 import { generateCaseCapsule } from '@/services/capsule';
@@ -134,23 +135,27 @@ export const S8ParamedicLiveCase: React.FC = () => {
       className="relative w-full max-w-[1340px] mx-auto p-4 md:p-8 space-y-6 pb-28 text-slate-900 dark:text-slate-100"
     >
       <CaseFramedGlow tone="critical" triggerKey={activeCase?.id} />
+      <ChainOfSurvivalStrip activeLink={4} />
       <PinnedCaseStrip
         caseAlias={activeCase?.location_name || 'Matthew Johnson (26yo)'}
         severityLabel="ESI 1 • CRITICAL"
         severityLevel="critical"
         etaMinutes={5}
-        nextStep="Confirm En-Route Handoff"
+        nextStep="Confirm MIST Handover"
         allergies={['Penicillin']}
         bayStatus="Bay 01 Reserved"
       />
       <PeekSheet
-        title="Secondary Case Context & Pre-Arrival Notes"
-        peekSummary="Tap Details or drag handle to inspect allergies, incident notes & ECG summary."
+        title="MIST Handover Summary & Equipment Status"
+        peekSummary="Tap Details or drag handle for MIST summary, equipment status line & ECG."
         defaultSnap="peek"
       >
-        <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-          <p><strong>Blood Group:</strong> O-Negative • Crossmatch Requested</p>
-          <p><strong>Pre-Hospital Note:</strong> Anterior STEMI suspected; 12-lead ECG attached in dossier.</p>
+        <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+          <p><strong>M (Mechanism):</strong> High-speed motorcycle collision; blunt thoracic impact.</p>
+          <p><strong>I (Injury):</strong> Anterior STEMI suspected; 12-lead tele-ECG pre-alerted.</p>
+          <p><strong>S (Signs):</strong> BP {bp} mmHg · HR {hr} bpm · SpO₂ {spo2}% · GCS {gcs}</p>
+          <p><strong>T (Treatment):</strong> O₂ 15L/min NRB · IV Access x2 · Aspirin held pending MD.</p>
+          <p className="pt-1 border-t border-slate-200/60 dark:border-white/10"><strong>Equipment Status:</strong> Portable Defib Charged · Suction Ready · O₂ 85% Full</p>
         </div>
       </PeekSheet>
       {/* Top Protocol Status Bar */}

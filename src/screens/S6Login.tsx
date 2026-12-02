@@ -386,24 +386,13 @@ export const S6Login: React.FC = () => {
                   </div>
 
                   <MivoButton
-                    label="SEND 6-DIGIT OTP"
-                    sublabel="Instant passcode verification"
+                    label="SEND 6-DIGIT OTP (MOCK)"
+                    sublabel="Instant passcode verification • Phone-first OTP"
                     onClick={() => setCodeSent(true)}
                     variant="emergency"
                     size="md"
                     arrowIcon={true}
                   />
-
-                  {/* Biometric Quick Login */}
-                  <button
-                    type="button"
-                    onClick={handleBiometricAuth}
-                    disabled={biometricScanning}
-                    className="w-full py-2.5 px-4 rounded-2xl glass-specular border border-slate-200 dark:border-white/10 hover:border-rose-400 text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-all"
-                  >
-                    <Fingerprint className={`w-4 h-4 text-rose-500 ${biometricScanning ? 'animate-spin' : ''}`} />
-                    <span>{biometricScanning ? 'Verifying TouchID...' : 'Quick Pass with TouchID / FaceID'}</span>
-                  </button>
                 </form>
               ) : (
                 <div className="space-y-3.5">

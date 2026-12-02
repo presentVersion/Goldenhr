@@ -32,6 +32,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Chip } from '@/components/ui/chip';
 import { GsapCounter } from '@/components/ui/gsap-counter';
+import ChainOfSurvivalStrip from '@/components/ui/ChainOfSurvivalStrip';
 import { store, useAppStore } from '@/services/store';
 import { AiProvider } from '@/services/mockProviders';
 import { animateScreenEnter } from '@/lib/motion';
@@ -119,6 +120,26 @@ export const S24Analytics: React.FC = () => {
       ref={containerRef}
       className="theme-command w-full min-h-[calc(100vh-72px)] bg-command-bg text-command-text p-4 md:p-8 space-y-6 pb-24"
     >
+      <ChainOfSurvivalStrip activeLink={6} />
+      {/* Door-to-X Clinical Targets (AIIMS Study 1) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="p-4 rounded-[24px] bg-[#27272A]/90 border border-white/10">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Door-to-ECG Target</span>
+          <span className="text-xl font-mono font-black text-[#D4F933]">&lt; 10 min</span>
+        </div>
+        <div className="p-4 rounded-[24px] bg-[#27272A]/90 border border-white/10">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Door-to-Needle Target</span>
+          <span className="text-xl font-mono font-black text-[#10B981]">&lt; 30 min</span>
+        </div>
+        <div className="p-4 rounded-[24px] bg-[#27272A]/90 border border-white/10">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Door-to-PCI Target</span>
+          <span className="text-xl font-mono font-black text-[#F59E0B]">&lt; 90 min</span>
+        </div>
+        <div className="p-4 rounded-[24px] bg-[#27272A]/90 border border-white/10">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Door-to-CT Target</span>
+          <span className="text-xl font-mono font-black text-[#06B6D4]">&lt; 25 min</span>
+        </div>
+      </div>
       {/* 1. Filters & Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-command-border">
         <div>

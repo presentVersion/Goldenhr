@@ -1,57 +1,73 @@
-# 03_FEATURES_AND_AI.md — Feature Registry & AI Provider Contracts
+# 03_FEATURES_AND_AI.md — Approved Feature Registry (`F1`–`F37`, `N1`–`N16`) & AI Rules
 
 > **Depends on:** `AGENTS.md`, `00_DECISIONS.md`, `01_BLUEPRINT.md`
 
 ---
 
-## 1. Feature Registry (`F1`–`F37` Approved, `F38`–`F39` Not Approved)
+## 1. Core Features (`approved` — Primary Navigation)
 
-| ID | Feature Name | Status | Primary Screens |
-|---|---|---|---|
-| `F1` | One-Tap SOS & Auto-Location Lock | `approved` | `S1`, `S2` |
-| `F2` | Injury-Specific First-Aid Slideshow & 110 BPM CPR Metronome | `approved` | `S3` |
-| `F3` | Interactive 3D Anatomical Pain & Trauma Mapping | `approved` | `S2` |
-| `F4` | Triage Severity Rating (1–10) & Auto-Dispatch | `approved` | `S2`, `S10` |
-| `F5` | Live Ambulance GPS Tracker (5–10s Ping) | `approved` | `S4`, `S10` |
-| `F6` | Traffic Corridor Beacon & ETA Range | `approved` | `S4` |
-| `F7` | Telemetry Silence Alarm (40s Dead-Reckoning Alert) | `approved` | `S4` |
-| `F8` | Paramedic En-Route Live Telemetry & Vitals | `approved` | `S8`, `S9` |
-| `F9` | Cryptographic Clinical Handoff Signature | `approved` | `S8`, `S9` |
-| `F10` | Witness & Family Recurring Symptom / Document Upload | `approved` | `S5` |
-| `F11` | Incoming Hospital Pre-Alert & ESI Triage Review | `approved` | `S10`, `S11` |
-| `F12` | AI Specialist Doctor Matching & Second Opinion | `approved` | `S11` |
-| `F13` | Registration Desk ABDM & PMJAY Eligibility Verification | `approved` | `S12` |
-| `F14` | Bed, Kit & Physician Readiness Broadcast | `approved` | `S12` |
-| `F15` | Fast-Track Gate Barrier & Capsule QR Pass | `approved` | `S13` |
-| `F16` | Live Trauma Bay Countdown & Readiness Board | `approved` | `S12`, `S17` |
-| `F17` | Charge Nurse Room & Polytrauma Kit Verification | `approved` | `S17`, `S18` |
-| `F18` | Critical ESI-1/2 Full-Screen Doctor Takeover Alert | `approved` | `S14`, `S15` |
-| `F19` | Direct 3D Patient Dossier & Full-Screen Reports | `approved` | `S14`, `S16` |
-| `F20` | 90-Second Automated Trauma Bay Hold | `approved` | `S14`, `S15` |
-| `F21` | Break-Glass Zero-Friction Audit Logging | `approved` | `S14`, `S25` |
-| `F22` | Department Head Physician Paging & Procedure Check | `approved` | `S18`, `S19` |
-| `F23` | Cross-Department Capacity Handshake | `approved` | `S19` |
-| `F24` | Good Samaritan BLS Volunteer Onboarding & Duty Toggle | `approved` | `S20`, `S21` |
-| `F25` | Multi-Role Staff Portal & 6-Digit OTP / Biometric Auth | `approved` | `S6` |
-| `F26` | Clinical License & Volunteer Credential Verification | `approved` | `S7`, `S20` |
-| `F27` | 500m AED Radar & Voice Landmark Tagging | `approved` | `S21`, `S22` |
-| `F28` | 12-Lead STEMI ECG & O-Negative Crossmatch View | `approved` | `S8`, `S16` |
-| `F29` | Multilingual Voice Triage (`en`, `te`, `hi`) | `approved` | `S2`, `S11` |
-| `F30` | AI Gradient-Boosted ETA Prediction | `approved` | `S4`, `S10` |
-| `F31` | In-Transit AI Clinical Copilot | `approved` | `S8` |
-| `F32` | Ethereal Gateway & Dual Portal Entry | `approved` | `S1` |
-| `F33` | "What NOT to do" Contraindication Safeguards | `approved` | `S3` |
-| `F34` | Offline Case Queue & SMS Fallback | `approved` | `S5`, `S2` |
-| `F35` | Step-by-Step SOS Readiness Progress | `approved` | `S2` |
-| `F36` | Hospital Admin Customization & KPI Analytics | `approved` | `S23`, `S24` |
-| `F37` | Immutable Clinical Audit Trail & Anomaly Flags | `approved` | `S23`, `S24`, `S25` |
-| `F38` | Automated Drone Defibrillator Air-Drop Telemetry | **`not approved`** | *Do not build* |
-| `F39` | Insurance Auto-Claim Settlement Ledger | **`not approved`** | *Do not build* |
+| ID | Feature Name | Chain Link | Device | Notes / Settled Spec |
+|---|---|---|---|---|
+| `F2` | Injury-Specific First-Aid & 110 BPM CPR Metronome | Link 2 | Phone | Paired with `N11` CPR timestamps |
+| `F4` | ESI 1–5 Triage & Manual Dispatcher Assignment | Link 1, 5 | Desktop / Phone | Replaced 1–10; no auto-dispatch |
+| `F5` | Live Ambulance GPS Tracker (5–10s Ping) | Link 4 | Phone / Desktop | — |
+| `F6` | Traffic Corridor Beacon & ETA Range | Link 4 | Phone / Desktop | — |
+| `F7` | Telemetry Silence Alarm (`30 s` & `90 s`) | Link 4 | Phone / Desktop | Paired with `N14` SMS heartbeat |
+| `F8` | Crew Manual Vitals Entry on Phone | Link 4 | Phone | No on-board device feed assumptions |
+| `F9` | Clinical Handoff Confirmation & Signature | Link 5 | Phone | — |
+| `F11` | Incoming Hospital Pre-Alert | Link 4 | Phone / Desktop | — |
+| `F12` | Specialty Match Suggestion | Link 5 | Phone / Desktop | Suggestion only; no "second opinion" |
+| `F14` | Bed, Kit & Physician Readiness Broadcast | Link 5 | Desktop / Phone | — |
+| `F15` | Ambulance Entry & Handover QR Scan | Link 5 | Desktop / Phone | Replaces security gate barrier |
+| `F16` | Live Trauma Bay Countdown & Readiness Board | Link 5 | Phone / Desktop | — |
+| `F17` | Charge Nurse Room & Polytrauma Kit Prep | Link 5 | Phone | — |
+| `F18` | Critical ESI-1/2 Doctor Takeover Alert | Link 5 | Phone | — |
+| `F20` | 90-Second Automated Trauma Bay Hold | Link 5 | Phone | — |
+| `F22` | Department Head Physician Paging & Procedure | Link 5 | Phone | — |
+| `F23` | Cross-Department Capacity Handshake | Link 5 | Phone | — |
+| `F27` | 500m AED Radar & Fetch | Link 3 | Phone | Promoted to Core Link 3 |
+| `F28` | Tele-ECG Pre-Alert & Blood Availability | Link 4 | Phone | O-Negative reserve check |
+| `F29` | Crew Voice Notes (`en`, `te`, `hi`) | Link 4 | Phone | `VoicePill` (`C2`) |
+| `F30` | AI Gradient-Boosted ETA Prediction | Link 4 | Phone / Desktop | Confidence + fallback |
+| `F31` | Crew-Confirmed Structured Summary | Link 4 | Phone | No AI clinical advice |
+| `F33` | "What NOT to do" Contraindication Safeguards | Link 2 | Phone | — |
+| `F34` | Offline Case Queue & SMS Fallback | Link 4 | Phone | — |
+| `F36` | Hospital KPI Analytics | Link 6 | Desktop / Phone | Paired with `N9` Door-to-X |
+| `F37` | Immutable Audit Trail & Anomaly Flags | Link 6 | Desktop | — |
 
 ---
 
-## 2. AI Flag (`APP_CONFIG.AI_ENABLED`) & Provider Interfaces
-- **`APP_CONFIG.AI_ENABLED` (`boolean`):** Toggled via Demo Switcher HUD.
-  - When `true`: `AiProvider` returns confidence-scored suggestions (`ESI`, `ETA`, `DoctorMatch`) tagged with `HolographicAiOrb` and `Sparkles` badge.
-  - When `false`: All AI calls fall back deterministically to rule-based thresholds (e.g., `severity >= 8 -> ESI 1`, `distance / 35kmh -> ETA`) with no UI errors.
-- **Mock Provider Contracts (all labeled `(mock)`):** `AbhaProvider`, `PmjayEligibilityProvider`, `SmsGatewayProvider`, `NotificationProvider`, `AiProvider`, `SpeechProvider`, `TranslationProvider`.
+## 2. New Features Added (`N1`–`N16` — `approved`)
+
+| ID | Feature | Link | Device | Purpose |
+|---|---|---|---|---|
+| `N1` | Inter-hospital transfer | Link 5 | Desktop / Phone | Structured transfer SOP |
+| `N2` | Diversion switch | Link 5 | Desktop | Reroute when hospital full |
+| `N3` | Helpline intake (call centre) | Link 1 | Desktop | Primary case creation |
+| `N4` | Crew phone case view | Link 4 | Phone | One-handed handheld view |
+| `N5` | Handover summary (MIST-style) | Link 4, 5 | Phone | Replaces `F19` 3D dossier |
+| `N6` | Equipment status line in handover | Link 4 | Phone | AIIMS p.166 recommendation |
+| `N7` | Shared ambulance pool (108/102/private) | Link 1 | Desktop | Common regional pool |
+| `N8` | Outcome feedback to crew & dispatcher | Link 6 | Phone / Desktop | Closes feedback loop |
+| `N9` | Door-to-X dashboard (ECG/CT/PCI targets) | Link 6 | Desktop | AIIMS Study 1 targets |
+| `N10` | Family status view | Link 4 | Phone | Reduces delay conflict |
+| `N11` | Bystander CPR timestamps to crew | Link 2 | Phone | Sends CPR start time |
+| `N12` | Private hospital alert & cashless flag | Link 5 | Desktop | Red-triaged cashless care |
+| `N13` | Registry export (trauma/stroke/STEMI) | Link 6 | Desktop | Closes registry data gap |
+| `N14` | SMS heartbeat during silence (`30s`/`90s`) | Link 4 | Phone | Rural/tunnel resilience |
+| `N15` | Tele-ECG pre-alert | Link 4 | Phone | AIIMS recommendation |
+| `N16` | Protocol library (pending clinical review) | Link 2, 5 | Phone | Standard triage & transfer |
+
+---
+
+## 3. Side Features & Cuts
+- **Side Features (No Primary Navigation):** `F1` (SOS), `F10` (family upload), `F13` (ABDM/PMJAY, `(mock)`), `F24` (volunteer onboarding), `F25` (OTP `(mock)` only), `F26` (credentials, `(mock)`), `F32` (gateway), `F35` (SOS progress).
+- **Cut / Not Built:** `F3` (3D pain mapping), `F19` (3D dossier replaced by `N5`), `F25` biometrics, `S13` security/gate beyond mock, `F38` (`not approved`), `F39` (`not approved`).
+
+---
+
+## 4. AI & Governance Rules (`APP_CONFIG.AI_ENABLED`)
+- Every AI output MUST show a confidence score and fall back deterministically when `AI_ENABLED = false`.
+- Every mock provider MUST be labeled `"(mock)"`.
+- **No AI output may give clinical instructions** or claim improved outcomes.
+- Triage classifier MUST be labeled **`"not validated"`**.
